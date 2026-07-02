@@ -1,0 +1,32 @@
+# Build directories
+
+build/
+obj/
+
+# Log files
+
+logs/*.log
+
+# Backup files
+
+*.swp
+*.swo
+*~
+
+# Executables
+
+network_stack
+*.out
+
+# VS Code
+
+.vscode/
+
+# CLion
+
+.idea/
+
+# macOS
+
+.DS_Store
+
