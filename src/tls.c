@@ -1,3 +1,9 @@
+/*
+ * File: tls.c
+ * Description:
+ * print the TLS and print the logs based on log types
+ */
+
 #include "common.h"
 #include "tls.h"
 #include "logger.h"

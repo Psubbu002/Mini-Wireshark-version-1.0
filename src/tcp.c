@@ -1,3 +1,11 @@
+/*
+ * File: tcp.c
+ * Description:
+ * Parses TCP headers, logs TCP fields,
+ * identifies HTTP, TLS and SSH traffic,
+ * and forwards payloads to higher-layer parsers.
+ */
+
 #include "common.h"
 #include "logger.h"
 #include "tcp.h"
@@ -8,6 +16,7 @@
 #include "http.h"
 #include "constants.h"
 #include "stats.h"
+
 void parse_tcp(const unsigned char *buffer, size_t length)
 {
     stats_increment(LOG_TCP);
@@ -21,6 +30,7 @@ void parse_tcp(const unsigned char *buffer, size_t length)
 
     const struct tcphdr *tcp = (const struct tcphdr *)buffer;
     size_t tcp_header_length = tcp->doff * 4;
+
     if (length < tcp_header_length)
 	    return;
 
@@ -53,19 +63,11 @@ void parse_tcp(const unsigned char *buffer, size_t length)
 
     logger_log(LOG_TCP ,"------ TCP Header ------");
 
+    sprintf(msg, "Source Port = %u (%s)", src_port, get_service_name(src_port));
+    logger_log(LOG_TCP, "%s", msg);
 
-    const char *svc = get_service_name(src_port);
-    if (svc)
-        sprintf(msg, "Source Port = %u (%s)", src_port, svc);
-    else
-	    logger_log(LOG_TCP , "Source Port = %u (%s)", src_port, get_service_name(src_port));
-
-
-    svc = get_service_name(dst_port);
-    if (svc)
-	    sprintf(msg, "Destination Port = %u (%s)", dst_port, svc);
-    else
-	    logger_log(LOG_TCP, "Destination Port = %u (%s)", dst_port,get_service_name(dst_port));
+    sprintf(msg, "Destination Port = %u (%s)", dst_port, get_service_name(dst_port));
+    logger_log(LOG_TCP, "%s", msg);
 
     sprintf(msg, "Sequence Number = %u", seq);
     logger_log(LOG_TCP , msg);
@@ -80,26 +82,26 @@ void parse_tcp(const unsigned char *buffer, size_t length)
     sprintf(msg, "Payload Length = %zu Bytes", payload_length);
     logger_log(LOG_TCP,msg);
 
-    
+
     char flags[128] = "";
 
-    if (tcp->fin) 
+    if (tcp->fin)
 	    strcat(flags, "FIN ");
-    if (tcp->syn) 
+    if (tcp->syn)
 	    strcat(flags, "SYN ");
-    if (tcp->rst) 
+    if (tcp->rst)
 	    strcat(flags, "RST ");
-    if (tcp->psh) 
+    if (tcp->psh)
 	    strcat(flags, "PSH ");
-    if (tcp->ack) 
+    if (tcp->ack)
 	    strcat(flags, "ACK ");
-    if (tcp->urg) 
+    if (tcp->urg)
 	    strcat(flags, "URG ");
 
 #ifdef __FAVOR_BSD
-    if (tcp->ece) 
+    if (tcp->ece)
 	    strcat(flags, "ECE ");
-    if (tcp->cwr) 
+    if (tcp->cwr)
 	    strcat(flags, "CWR ");
 #endif
 
@@ -130,15 +132,15 @@ void parse_tcp(const unsigned char *buffer, size_t length)
 	    print_payload(payload, payload_length);
    }
 
-    if (ntohs(tcp->source) == HTTP_PORT || ntohs(tcp->dest) == HTTP_PORT)
+    if (src_port == HTTP_PORT || dst_port == HTTP_PORT)
     {
 	    parse_http(payload, payload_length);
     }
-    else if (ntohs(tcp->source) == HTTPS_PORT || ntohs(tcp->dest) == HTTPS_PORT)
+    else if (src_port  == HTTPS_PORT || dst_port == HTTPS_PORT)
     {
 	    parse_tls(payload, payload_length);
     }
-    else if (ntohs(tcp->source) == SSH_PORT || ntohs(tcp->dest) == SSH_PORT)
+    else if (src_port  == SSH_PORT || dst_port == SSH_PORT)
     {
 	    parse_ssh(payload, payload_length);
     }

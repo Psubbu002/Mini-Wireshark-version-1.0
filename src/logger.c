@@ -1,8 +1,14 @@
+/*
+ * File: logger.c
+ * Description:
+ * initiate the logs, and adding logs based on log types
+ * and closing the log
+ */
+
 #include "common.h"
 #include "logger.h"
 
 static FILE *log_files[11];
-
 static const char *filenames[] =
 {
     "logs/network.log",
@@ -39,15 +45,11 @@ void logger_log(log_type_t type, const char *fmt, ...)
     time_t now = time(NULL);
     struct tm *tm = localtime(&now);
 
-    strftime(timestamp,
-             sizeof(timestamp),
-             "[%Y-%m-%d %H:%M:%S]",
-             tm);
+    strftime(timestamp, sizeof(timestamp), "[%Y-%m-%d %H:%M:%S]", tm);
 
     va_list args;
 
     /* Write to protocol log */
-
     if (log_files[type])
     {
         fprintf(log_files[type], "%s ", timestamp);
@@ -61,7 +63,6 @@ void logger_log(log_type_t type, const char *fmt, ...)
     }
 
     /* Write to network.log */
-
     if (type != LOG_NETWORK && log_files[LOG_NETWORK])
     {
         fprintf(log_files[LOG_NETWORK], "%s ", timestamp);

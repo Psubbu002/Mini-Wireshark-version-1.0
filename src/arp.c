@@ -1,3 +1,9 @@
+/*
+ * File: arp.c
+ * Description:
+ * Parses ARP headers, logs ARP fields,
+ */
+
 #include "common.h"
 #include "logger.h"
 #include "ethernet.h"
@@ -46,6 +52,4 @@ void parse_arp(const unsigned char *buffer, size_t length)
     logger_log(LOG_ARP,  "Target IP = %u.%u.%u.%u", target_ip[0], target_ip[1], target_ip[2], target_ip[3]);
 
     print_mac(LOG_ARP, "Target MAC", target_mac);
-
-
 }

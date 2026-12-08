@@ -10,7 +10,6 @@ int main(void)
 
     stats_init();
 
-    printf("Reached stats_print()\n");
     fflush(stdout);
     
     ethernet_receive();

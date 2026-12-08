@@ -3,7 +3,6 @@
 
 #include <stddef.h>
 
-void parse_ipv4(const unsigned char *buffer,
-                size_t length);
+void parse_ipv4(const unsigned char *buffer, size_t length);
 
 #endif

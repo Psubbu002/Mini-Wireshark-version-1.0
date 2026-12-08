@@ -1,3 +1,11 @@
+/*
+ * File: stats.c
+ * Description:
+ * intialize the statistics
+ * increment the statistics by log types ,and
+ * print the network statistics
+ */
+
 #include "common.h"
 #include "stats.h"
 
@@ -13,10 +21,8 @@ void stats_increment_packets(void)
     stats.total_packets++;
 }
 
-
 void stats_increment(log_type_t type)
 {
-
     switch (type)
     {
         case LOG_ETHERNET:
@@ -72,38 +78,27 @@ void stats_print(void)
     printf("        Network Statistics\n");
     printf("=========================================\n");
 
-    printf("Packets Captured : %llu\n\n",
-           (unsigned long long)stats.total_packets);
+    printf("Packets Captured : %llu\n\n", (unsigned long long)stats.total_packets);
 
-    printf("Ethernet : %llu\n",
-           (unsigned long long)stats.ethernet);
+    printf("Ethernet : %llu\n", (unsigned long long)stats.ethernet);
 
-    printf("ARP      : %llu\n",
-           (unsigned long long)stats.arp);
+    printf("ARP      : %llu\n", (unsigned long long)stats.arp);
 
-    printf("IPv4     : %llu\n\n",
-           (unsigned long long)stats.ipv4);
+    printf("IPv4     : %llu\n\n", (unsigned long long)stats.ipv4);
 
-    printf("ICMP     : %llu\n",
-           (unsigned long long)stats.icmp);
+    printf("ICMP     : %llu\n", (unsigned long long)stats.icmp);
 
-    printf("TCP      : %llu\n",
-           (unsigned long long)stats.tcp);
+    printf("TCP      : %llu\n",  (unsigned long long)stats.tcp);
 
-    printf("UDP      : %llu\n\n",
-           (unsigned long long)stats.udp);
+    printf("UDP      : %llu\n\n", (unsigned long long)stats.udp);
 
-    printf("DNS      : %llu\n",
-           (unsigned long long)stats.dns);
+    printf("DNS      : %llu\n", (unsigned long long)stats.dns);
 
-    printf("HTTP     : %llu\n",
-           (unsigned long long)stats.http);
+    printf("HTTP     : %llu\n", (unsigned long long)stats.http);
 
-    printf("TLS      : %llu\n",
-           (unsigned long long)stats.tls);
+    printf("TLS      : %llu\n", (unsigned long long)stats.tls);
 
-    printf("SSH      : %llu\n",
-           (unsigned long long)stats.ssh);
+    printf("SSH      : %llu\n", (unsigned long long)stats.ssh);
 
     printf("=========================================\n");
 }

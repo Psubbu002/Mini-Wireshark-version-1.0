@@ -1,3 +1,9 @@
+/*
+ * File: dns.c
+ * Description:
+ * Parses DNS headers, logs DNS fields,
+ */
+
 #include "common.h"
 #include "dns.h"
 #include "logger.h"

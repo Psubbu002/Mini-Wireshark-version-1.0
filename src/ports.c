@@ -1,3 +1,9 @@
+/*
+ * File: ports.c
+ * Description:
+ * to get the service name by port numbers
+ */
+
 #include "common.h"
 
 const char *get_service_name(unsigned short port)
